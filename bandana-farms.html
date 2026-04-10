@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Badana Farms Gh  — Fresh from the Earth</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep:   #0f2010;
+    --green-dark:   #1a3318;
+    --green-mid:    #2c5a28;
+    --green-light:  #4a8a3e;
+    --green-pale:   #d4e8c2;
+    --gold-rich:    #c8943a;
+    --gold-warm:    #e0b05a;
+    --gold-light:   #f5d98a;
+    --gold-pale:    #fdf3d8;
+    --cream:        #faf6ec;
+    --cream-dark:   #f0e8d4;
+    --brown-warm:   #6b4423;
+    --text-dark:    #1a1208;
+    --text-mid:     #3d2e18;
+    --text-muted:   #7a6a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(15, 32, 16, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 148, 58, 0.15);
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    border: 2px solid var(--gold-rich);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245, 217, 138, 0.75);
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold-rich);
+    color: var(--green-deep) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-warm) !important; color: var(--green-deep) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(44, 90, 40, 0.4) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 64px 80px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-rich);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 600;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--gold-rich);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 5.5vw, 80px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-warm);
+  }
+
+  .hero-desc {
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(250, 246, 236, 0.7);
+    line-height: 1.7;
+    margin-bottom: 44px;
+    max-width: 420px;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold-rich);
+    color: var(--green-deep);
+    padding: 14px 32px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-warm); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: rgba(245, 217, 138, 0.8);
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--gold-light); }
+  .btn-ghost::after { content: '→'; transition: transform 0.2s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex; gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(200, 148, 58, 0.2);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold-warm);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250, 246, 236, 0.5);
+    font-weight: 600;
+  }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 48px 80px 0;
+  }
+
+  .hero-image-frame {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 3/4;
+  }
+
+  .hero-img-main {
+    width: 100%; height: 100%;
+    background: var(--green-mid);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SVG farm illustration */
+  .hero-illustration {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -20px; left: -28px;
+    background: var(--gold-pale);
+    border: 3px solid var(--gold-rich);
+    border-radius: 50%;
+    width: 100px; height: 100px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1;
+  }
+  .badge-text {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brown-warm);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .hero-frame-accent {
+    position: absolute;
+    top: -16px; right: -16px;
+    width: 100%; height: 100%;
+    border: 2px solid rgba(200, 148, 58, 0.3);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--gold-rich);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 0;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    padding: 0 32px;
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    background: var(--green-deep);
+    border-radius: 50%;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-rich);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold-rich);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+    padding: 100px 0;
+  }
+
+  .about-inner {
+    max-width: 1160px; margin: 0 auto; padding: 0 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--green-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .about-accent-box {
+    position: absolute;
+    top: 40px; right: -32px;
+    background: var(--gold-pale);
+    border: 2px solid var(--gold-rich);
+    padding: 20px 24px;
+    border-radius: 2px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    max-width: 180px;
+  }
+  .accent-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1;
+  }
+  .accent-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .about-content { }
+  .about-content .section-title {
+    color: var(--green-deep);
+    margin-bottom: 24px;
+  }
+  .about-content .section-title em {
+    font-style: italic;
+    color: var(--green-mid);
+  }
+  .about-text {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 36px;
+  }
+  .pillar {
+    padding: 20px;
+    background: var(--cream-dark);
+    border-left: 3px solid var(--gold-rich);
+    border-radius: 0 2px 2px 0;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 6px;
+  }
+  .pillar-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    background: var(--green-deep);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .products::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
+  }
+  .products-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw;
+    font-weight: 700;
+    color: rgba(255,255,255,0.015);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  .products-inner {
+    max-width: 1160px; margin: 0 auto; padding: 0 48px;
+    position: relative; z-index: 2;
+  }
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px;
+  }
+  .products-header .section-label { color: var(--gold-warm); }
+  .products-header .section-label::before { background: var(--gold-warm); }
+  .products-header .section-title { color: var(--cream); }
+  .products-header .section-title em { color: var(--gold-warm); font-style: italic; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200, 148, 58, 0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .product-card:hover {
+    border-color: rgba(200, 148, 58, 0.5);
+    transform: translateY(-4px);
+  }
+
+  .product-img {
+    height: 220px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .product-info {
+    padding: 20px 24px 24px;
+  }
+  .product-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-rich);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .product-desc {
+    font-size: 14px;
+    color: rgba(250, 246, 236, 0.55);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(200, 148, 58, 0.12);
+  }
+  .product-availability {
+    font-size: 12px;
+    color: rgba(212, 232, 194, 0.7);
+    font-weight: 300;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .avail-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #7bc67a;
+    flex-shrink: 0;
+  }
+  .product-link {
+    font-size: 12px;
+    color: var(--gold-warm);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    font-weight: 600;
+  }
+  .product-link:hover { color: var(--gold-light); }
+
+  /* ── SEASONAL BANNER ── */
+  .seasonal {
+    background: var(--gold-pale);
+    padding: 60px 0;
+    border-top: 1px solid rgba(200, 148, 58, 0.3);
+    border-bottom: 1px solid rgba(200, 148, 58, 0.3);
+  }
+  .seasonal-inner {
+    max-width: 1160px; margin: 0 auto; padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .seasonal-text .section-label { margin-bottom: 8px; }
+  .seasonal-text .section-title { color: var(--green-deep); font-size: 36px; margin-bottom: 12px; }
+  .seasonal-text p { font-size: 17px; color: var(--text-muted); font-weight: 300; line-height: 1.6; max-width: 480px; }
+  .seasonal-months {
+    display: flex; gap: 8px; flex-shrink: 0;
+  }
+  .month-chip {
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .month-chip.active {
+    background: var(--green-deep);
+    color: var(--gold-light);
+  }
+  .month-chip.inactive {
+    background: rgba(200, 148, 58, 0.15);
+    color: var(--text-muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--cream);
+    padding: 100px 0;
+  }
+  .contact-inner {
+    max-width: 1160px; margin: 0 auto; padding: 0 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info .section-title {
+    color: var(--green-deep);
+    margin-bottom: 20px;
+  }
+  .contact-info .section-title em { color: var(--green-mid); font-style: italic; }
+  .contact-desc {
+    font-size: 18px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .contact-details {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--green-dark);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .contact-item-text strong {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-deep);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .contact-item-text span {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* FORM */
+  .contact-form-wrap {
+    background: var(--green-deep);
+    border-radius: 4px;
+    padding: 40px;
+    box-shadow: 0 24px 80px rgba(15, 32, 16, 0.15);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 28px;
+  }
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245, 217, 138, 0.6);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200, 148, 58, 0.2);
+    border-radius: 2px;
+    padding: 12px 16px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(250, 246, 236, 0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold-rich);
+    background: rgba(255,255,255,0.08);
+  }
+  .form-group select {
+    cursor: pointer;
+    color: rgba(250,246,236,0.9);
+  }
+  .form-group select option { background: var(--green-deep); color: var(--cream); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold-rich);
+    color: var(--green-deep);
+    border: none;
+    padding: 16px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--gold-warm); transform: translateY(-1px); }
+  .form-submit:active { transform: translateY(0); }
+
+  #form-success {
+    display: none;
+    text-align: center;
+    padding: 20px 0 0;
+    color: var(--green-pale);
+    font-size: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-deep);
+    border-top: 1px solid rgba(200, 148, 58, 0.15);
+    padding: 48px 0 32px;
+  }
+  .footer-inner {
+    max-width: 1160px; margin: 0 auto; padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(250,246,236,0.4);
+    margin-top: 4px;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .footer-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(250,246,236,0.5);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-warm); }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(250,246,236,0.25);
+    font-weight: 300;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 32px 60px; }
+    .hero-right { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-accent-box { display: none; }
+    .products-grid { grid-template-columns: 1fr; }
+    .products-inner, .seasonal-inner, .footer-inner { padding: 0 24px; }
+    .seasonal-inner { flex-direction: column; }
+    .seasonal-months { display: none; }
+    .contact-form-wrap { padding: 28px 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .about-pillars { grid-template-columns: 1fr; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-title   { animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-desc    { animation: fadeUp 0.7s ease 0.4s both; }
+  .hero-actions { animation: fadeUp 0.7s ease 0.5s both; }
+  .hero-stats   { animation: fadeUp 0.7s ease 0.65s both; }
+  .hero-right   { animation: fadeUp 0.9s ease 0.3s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">&#127810;</div>
+    <span class="nav-logo-text">Badana Farms GH</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#seasonal">Seasonal</a></li>
+    <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+
+  <div class="hero-left">
+    <span class="hero-eyebrow">Est. in our community</span>
+    <h1 class="hero-title">
+      Grown with<br>
+      <em>honest</em> hands,<br>
+      harvested<br>with heart.
+    </h1>
+    <p class="hero-desc">
+      Family-farmed produce, pasture-raised goods, and seasonal bounty — straight from our fields to your table.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Shop the Harvest</a>
+      <a href="#about" class="btn-ghost">Our story</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Natural grown</span>
+      </div>
+      <div>
+        <span class="stat-num">12+</span>
+        <span class="stat-label">Crop varieties</span>
+      </div>
+      <div>
+        <span class="stat-num">Local</span>
+        <span class="stat-label">Community roots</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-frame">
+      <div class="hero-img-main">
+        <!-- Illustrated farm scene -->
+        <svg viewBox="0 0 400 530" xmlns="http://www.w3.org/2000/svg" class="hero-illustration">
+          <!-- Sky -->
+          <rect width="400" height="530" fill="#1a3318"/>
+          <rect width="400" height="280" fill="#2c5a28" opacity="0.6"/>
+          <!-- Sun glow -->
+          <circle cx="320" cy="80" r="60" fill="#c8943a" opacity="0.15"/>
+          <circle cx="320" cy="80" r="35" fill="#e0b05a" opacity="0.2"/>
+          <circle cx="320" cy="80" r="20" fill="#f5d98a" opacity="0.4"/>
+          <!-- Hills -->
+          <ellipse cx="200" cy="320" rx="280" ry="100" fill="#1a3318"/>
+          <ellipse cx="60" cy="340" rx="160" ry="80" fill="#0f2010"/>
+          <ellipse cx="340" cy="350" rx="140" ry="70" fill="#0f2010"/>
+          <!-- Barn -->
+          <rect x="130" y="200" width="140" height="100" fill="#8b3a1c"/>
+          <polygon points="130,200 200,145 270,200" fill="#6b2a0f"/>
+          <rect x="155" y="265" width="40" height="35" fill="#3d1a08"/>
+          <rect x="210" y="230" width="35" height="30" fill="#c8943a" opacity="0.5"/>
+          <rect x="130" y="200" width="6" height="100" fill="#6b2a0f"/>
+          <rect x="264" y="200" width="6" height="100" fill="#6b2a0f"/>
+          <!-- Roof detail -->
+          <line x1="130" y1="200" x2="270" y2="200" stroke="#4a1a08" stroke-width="2"/>
+          <!-- Silo -->
+          <rect x="275" y="215" width="32" height="85" fill="#5a7a3a"/>
+          <ellipse cx="291" cy="215" rx="16" ry="8" fill="#4a6a2a"/>
+          <!-- Fence -->
+          <line x1="30" y1="310" x2="370" y2="310" stroke="#8b6a3a" stroke-width="2.5"/>
+          <line x1="30" y1="325" x2="370" y2="325" stroke="#8b6a3a" stroke-width="2.5"/>
+          <line x1="50" y1="305" x2="50" y2="333" stroke="#8b6a3a" stroke-width="3"/>
+          <line x1="80" y1="305" x2="80" y2="333" stroke="#8b6a3a" stroke-width="3"/>
+          <line x1="110" y1="305" x2="110" y2="333" stroke="#8b6a3a" stroke-width="3"/>
+          <line x1="290" y1="305" x2="290" y2="333" stroke="#8b6a3a" stroke-width="3"/>
+          <line x1="320" y1="305" x2="320" y2="333" stroke="#8b6a3a" stroke-width="3"/>
+          <line x1="350" y1="305" x2="350" y2="333" stroke="#8b6a3a" stroke-width="3"/>
+          <!-- Ground / Fields -->
+          <rect x="0" y="325" width="400" height="205" fill="#1a2e10"/>
+          <!-- Crop rows -->
+          <g opacity="0.8">
+            <rect x="20" y="345" width="360" height="4" fill="#2c5a1a" rx="2"/>
+            <rect x="20" y="360" width="360" height="4" fill="#2c5a1a" rx="2"/>
+            <rect x="20" y="375" width="360" height="4" fill="#2c5a1a" rx="2"/>
+            <rect x="20" y="390" width="360" height="4" fill="#2c5a1a" rx="2"/>
+          </g>
+          <!-- Sunflowers left -->
+          <line x1="55" y1="350" x2="55" y2="295" stroke="#4a7a1a" stroke-width="3"/>
+          <circle cx="55" cy="290" r="18" fill="#c8943a" opacity="0.9"/>
+          <circle cx="55" cy="290" r="10" fill="#6b3a0f"/>
+          <line x1="90" y1="345" x2="90" y2="298" stroke="#4a7a1a" stroke-width="3"/>
+          <circle cx="90" cy="293" r="15" fill="#e0b05a" opacity="0.9"/>
+          <circle cx="90" cy="293" r="8" fill="#6b3a0f"/>
+          <!-- Sunflowers right -->
+          <line x1="310" y1="348" x2="310" y2="295" stroke="#4a7a1a" stroke-width="3"/>
+          <circle cx="310" cy="290" r="16" fill="#c8943a" opacity="0.9"/>
+          <circle cx="310" cy="290" r="9" fill="#6b3a0f"/>
+          <line x1="345" y1="345" x2="345" y2="300" stroke="#4a7a1a" stroke-width="3"/>
+          <circle cx="345" cy="295" r="14" fill="#e0b05a" opacity="0.85"/>
+          <circle cx="345" cy="295" r="7" fill="#6b3a0f"/>
+          <!-- Tree -->
+          <line x1="370" y1="320" x2="370" y2="250" stroke="#5a3a1a" stroke-width="5"/>
+          <circle cx="370" cy="235" r="28" fill="#2c5a1a"/>
+          <circle cx="355" cy="245" r="18" fill="#3a6a22"/>
+          <circle cx="385" cy="248" r="20" fill="#224818"/>
+          <!-- Windmill -->
+          <line x1="28" y1="310" x2="28" y2="240" stroke="#8b6a3a" stroke-width="3"/>
+          <circle cx="28" cy="238" r="5" fill="#c8943a"/>
+          <line x1="28" y1="238" x2="28" y2="218" stroke="#c8943a" stroke-width="2" opacity="0.8"/>
+          <line x1="28" y1="238" x2="48" y2="238" stroke="#c8943a" stroke-width="2" opacity="0.8"/>
+          <line x1="28" y1="238" x2="28" y2="258" stroke="#c8943a" stroke-width="2" opacity="0.8"/>
+          <line x1="28" y1="238" x2="8" y2="238" stroke="#c8943a" stroke-width="2" opacity="0.8"/>
+          <!-- Stars/sky detail -->
+          <circle cx="80" cy="50" r="1.5" fill="#f5d98a" opacity="0.6"/>
+          <circle cx="150" cy="30" r="1" fill="#f5d98a" opacity="0.5"/>
+          <circle cx="220" cy="55" r="1.5" fill="#f5d98a" opacity="0.4"/>
+          <circle cx="50" cy="90" r="1" fill="#f5d98a" opacity="0.5"/>
+          <circle cx="170" cy="75" r="1" fill="#f5d98a" opacity="0.3"/>
+          <!-- Path to barn -->
+          <path d="M160 530 Q180 420 190 300" stroke="#8b6a3a" stroke-width="12" fill="none" opacity="0.3"/>
+          <path d="M240 530 Q220 420 210 300" stroke="#8b6a3a" stroke-width="12" fill="none" opacity="0.3"/>
+          <!-- Bandana detail top corner -->
+          <path d="M360 0 L400 0 L400 60 Z" fill="#c8943a" opacity="0.4"/>
+          <!-- Polka dots on bandana -->
+          <circle cx="385" cy="12" r="3" fill="#fdf3d8" opacity="0.5"/>
+          <circle cx="370" cy="25" r="3" fill="#fdf3d8" opacity="0.5"/>
+          <circle cx="392" cy="35" r="3" fill="#fdf3d8" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="hero-frame-accent"></div>
+      <div class="hero-badge">
+        <span class="badge-num">100%</span>
+        <span class="badge-text">Natural<br>Grown</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <!-- doubled for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span> Fresh Seasonal Produce</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Pasture-Raised Eggs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Heirloom Vegetables</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Wildflower Honey</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Farm-Fresh Herbs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Artisan Preserves</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> CSA Box Subscriptions</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Fresh Seasonal Produce</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Pasture-Raised Eggs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Heirloom Vegetables</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Wildflower Honey</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Farm-Fresh Herbs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Artisan Preserves</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> CSA Box Subscriptions</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-img">
+        <svg viewBox="0 0 360 450" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;">
+          <rect width="360" height="450" fill="#2c5a28"/>
+          <!-- Field rows illustration -->
+          <rect y="0" width="360" height="450" fill="#1a3318"/>
+          <!-- Sunrise sky -->
+          <rect width="360" height="200" fill="#0f2010"/>
+          <circle cx="180" cy="160" r="80" fill="#c8943a" opacity="0.12"/>
+          <circle cx="180" cy="160" r="50" fill="#e0b05a" opacity="0.15"/>
+          <!-- Rolling hills -->
+          <ellipse cx="180" cy="230" rx="220" ry="80" fill="#1a3318"/>
+          <ellipse cx="0" cy="260" rx="120" ry="60" fill="#0f2010"/>
+          <ellipse cx="360" cy="265" rx="110" ry="55" fill="#0f2010"/>
+          <!-- Ground -->
+          <rect y="250" width="360" height="200" fill="#2d1a08"/>
+          <!-- Soil rows -->
+          <g fill="#1a0f04">
+            <rect x="0" y="270" width="360" height="8" rx="4"/>
+            <rect x="0" y="292" width="360" height="8" rx="4"/>
+            <rect x="0" y="314" width="360" height="8" rx="4"/>
+            <rect x="0" y="336" width="360" height="8" rx="4"/>
+            <rect x="0" y="358" width="360" height="8" rx="4"/>
+            <rect x="0" y="380" width="360" height="8" rx="4"/>
+            <rect x="0" y="402" width="360" height="8" rx="4"/>
+            <rect x="0" y="424" width="360" height="8" rx="4"/>
+          </g>
+          <!-- Growing plants -->
+          <g fill="#3a7a1a">
+            <ellipse cx="40" cy="265" rx="12" ry="18"/>
+            <ellipse cx="80" cy="260" rx="14" ry="22"/>
+            <ellipse cx="120" cy="263" rx="11" ry="16"/>
+            <ellipse cx="160" cy="258" rx="15" ry="24"/>
+            <ellipse cx="200" cy="262" rx="12" ry="19"/>
+            <ellipse cx="240" cy="256" rx="16" ry="26"/>
+            <ellipse cx="280" cy="261" rx="13" ry="20"/>
+            <ellipse cx="320" cy="259" rx="14" ry="22"/>
+          </g>
+          <!-- Farmer silhouette -->
+          <g fill="#0a1a08">
+            <circle cx="180" cy="212" r="12"/>
+            <rect x="172" y="223" width="16" height="30" rx="2"/>
+            <line x1="172" y1="230" x2="158" y2="248" stroke="#0a1a08" stroke-width="5" stroke-linecap="round"/>
+            <line x1="188" y1="230" x2="195" y2="248" stroke="#0a1a08" stroke-width="5" stroke-linecap="round"/>
+            <line x1="176" y1="253" x2="173" y2="275" stroke="#0a1a08" stroke-width="5" stroke-linecap="round"/>
+            <line x1="184" y1="253" x2="187" y2="275" stroke="#0a1a08" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- Golden light overlay -->
+          <rect width="360" height="450" fill="url(#goldGrad)" opacity="0.1"/>
+          <defs>
+            <radialGradient id="goldGrad" cx="50%" cy="40%">
+              <stop offset="0%" stop-color="#f5d98a"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <!-- Bandana pattern corner -->
+          <path d="M0 0 L80 0 L0 80 Z" fill="#c8943a" opacity="0.25"/>
+          <circle cx="20" cy="20" r="4" fill="#fdf3d8" opacity="0.4"/>
+          <circle cx="45" cy="15" r="3" fill="#fdf3d8" opacity="0.3"/>
+          <circle cx="15" cy="45" r="3" fill="#fdf3d8" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="about-accent-box">
+        <div class="accent-big">3rd</div>
+        <div class="accent-sub">generation family farm</div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="section-label">Our story</div>
+      <h2 class="section-title">More than a farm —<br>it's a <em>way of life</em></h2>
+      <p class="about-text">
+        Bandana Farms has been worked by the same family for three generations. We started with a handful of acres and a belief that food grown with intention simply tastes better.
+      </p>
+      <p class="about-text">
+        Every seed we plant, every row we tend, every harvest we bring in — it's all done with respect for the land, our community, and the people who eat what we grow.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-title">No shortcuts</div>
+          <div class="pillar-text">We never use synthetic pesticides. Slow and natural is the only way we know.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Community first</div>
+          <div class="pillar-text">Local farmers markets, CSA subscriptions, and neighbors who know our name.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Soil health</div>
+          <div class="pillar-text">We rotate crops and compost everything. The land gives back what you put in.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Seasonal truth</div>
+          <div class="pillar-text">We grow what belongs in this season. No forcing, no faking, no shortcuts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-bg-text">Harvest</div>
+  <div class="products-inner">
+    <div class="products-header">
+      <div>
+        <div class="section-label">What we grow</div>
+        <h2 class="section-title">Fresh from our<br><em>fields</em> to you</h2>
+      </div>
+      <a href="#contact" class="btn-ghost" style="color:var(--gold-warm);">Order direct</a>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(160deg, #1a4010 0%, #2c6a1a 100%);">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%;">
+            <!-- Vegetable basket scene -->
+            <ellipse cx="100" cy="140" rx="65" ry="25" fill="#4a2a08" opacity="0.6"/>
+            <rect x="45" y="100" width="110" height="45" rx="8" fill="#6b3a10"/>
+            <path d="M45 100 Q100 88 155 100" stroke="#8b5a20" stroke-width="3" fill="none"/>
+            <!-- Tomatoes -->
+            <circle cx="75" cy="95" r="18" fill="#cc3322"/>
+            <circle cx="75" cy="95" r="14" fill="#dd4433" opacity="0.8"/>
+            <path d="M69 79 Q75 72 81 79" stroke="#4a8a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="125" cy="93" r="16" fill="#cc3322"/>
+            <circle cx="125" cy="93" r="12" fill="#dd4433" opacity="0.8"/>
+            <path d="M120 79 Q125 72 130 79" stroke="#4a8a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Corn -->
+            <rect x="96" y="60" width="18" height="45" rx="4" fill="#e0b05a"/>
+            <g stroke="#c8943a" stroke-width="1" opacity="0.6">
+              <line x1="100" y1="65" x2="110" y2="65"/><line x1="99" y1="70" x2="111" y2="70"/>
+              <line x1="98" y1="75" x2="112" y2="75"/><line x1="98" y1="80" x2="112" y2="80"/>
+              <line x1="99" y1="85" x2="111" y2="85"/><line x1="100" y1="90" x2="110" y2="90"/>
+            </g>
+            <!-- Greens -->
+            <ellipse cx="100" cy="78" rx="28" ry="12" fill="#4a8a1a" opacity="0.7"/>
+            <ellipse cx="85" cy="75" rx="18" ry="8" fill="#5a9a2a" opacity="0.8"/>
+            <ellipse cx="115" cy="76" rx="16" ry="7" fill="#3a7a0a" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Fresh Vegetables</span>
+          <h3 class="product-name">Heirloom Vegetable Box</h3>
+          <p class="product-desc">Tomatoes, peppers, squash, and whatever else the season brings — picked the same day.</p>
+          <div class="product-footer">
+            <span class="product-availability"><span class="avail-dot"></span> In season now</span>
+            <a href="#contact" class="product-link">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(160deg, #2a1a04 0%, #4a3010 100%);">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%;">
+            <!-- Honey jar -->
+            <ellipse cx="100" cy="155" rx="45" ry="12" fill="#6b3a08" opacity="0.5"/>
+            <rect x="62" y="80" width="76" height="78" rx="12" fill="#e0b05a"/>
+            <rect x="62" y="80" width="76" height="30" rx="12" fill="#c8943a"/>
+            <rect x="70" y="72" width="60" height="16" rx="6" fill="#8b5a1a"/>
+            <rect x="78" y="65" width="44" height="12" rx="4" fill="#6b3a08"/>
+            <!-- Honey drip -->
+            <path d="M100 110 Q97 125 100 138 Q103 125 100 110" fill="#f5d98a" opacity="0.8"/>
+            <ellipse cx="100" cy="140" rx="8" ry="5" fill="#f5d98a" opacity="0.6"/>
+            <!-- Label -->
+            <rect x="72" y="100" width="56" height="50" rx="4" fill="#fdf3d8" opacity="0.9"/>
+            <rect x="76" y="104" width="48" height="2" fill="#c8943a" opacity="0.5"/>
+            <rect x="76" y="144" width="48" height="2" fill="#c8943a" opacity="0.5"/>
+            <text x="100" y="122" text-anchor="middle" fill="#6b3a08" font-size="9" font-family="serif" font-weight="bold">BANDANA</text>
+            <text x="100" y="133" text-anchor="middle" fill="#8b5a20" font-size="8" font-family="serif">WILDFLOWER</text>
+            <text x="100" y="142" text-anchor="middle" fill="#8b5a20" font-size="8" font-family="serif">HONEY</text>
+            <!-- Honeycomb bg -->
+            <g opacity="0.07">
+              <polygon points="20,20 35,12 50,20 50,36 35,44 20,36" fill="#c8943a"/>
+              <polygon points="50,20 65,12 80,20 80,36 65,44 50,36" fill="#c8943a"/>
+              <polygon points="150,140 165,132 180,140 180,156 165,164 150,156" fill="#c8943a"/>
+            </g>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Artisan Goods</span>
+          <h3 class="product-name">Wildflower Honey</h3>
+          <p class="product-desc">Raw, unfiltered honey from our on-farm hives. Complex, floral, and deeply local.</p>
+          <div class="product-footer">
+            <span class="product-availability"><span class="avail-dot"></span> Available year-round</span>
+            <a href="#contact" class="product-link">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(160deg, #1a2808 0%, #2a4a12 100%);">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%;">
+            <!-- Herb bundles -->
+            <g>
+              <!-- Bundle 1 - Lavender -->
+              <line x1="70" y1="60" x2="70" y2="145" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="70" cy="75" rx="16" ry="8" fill="#8a6ac8" opacity="0.8"/>
+              <ellipse cx="70" cy="65" rx="12" ry="6" fill="#9a7ad8" opacity="0.8"/>
+              <ellipse cx="70" cy="57" rx="9" ry="5" fill="#aa8ae8" opacity="0.7"/>
+              <!-- Bundle 2 - Rosemary -->
+              <line x1="100" y1="55" x2="100" y2="145" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
+              <g fill="#2a7a1a">
+                <ellipse cx="93" cy="80" rx="4" ry="10" transform="rotate(-15 93 80)"/>
+                <ellipse cx="107" cy="77" rx="4" ry="10" transform="rotate(15 107 77)"/>
+                <ellipse cx="94" cy="65" rx="3" ry="8" transform="rotate(-20 94 65)"/>
+                <ellipse cx="106" cy="63" rx="3" ry="8" transform="rotate(20 106 63)"/>
+                <ellipse cx="100" cy="60" rx="3" ry="9" transform="rotate(0 100 60)"/>
+              </g>
+              <!-- Bundle 3 - Mint -->
+              <line x1="130" y1="60" x2="130" y2="145" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="130" cy="75" rx="18" ry="10" fill="#3aaa3a" opacity="0.8"/>
+              <ellipse cx="130" cy="63" rx="14" ry="8" fill="#4aba4a" opacity="0.8"/>
+              <ellipse cx="130" cy="54" rx="10" ry="6" fill="#5aca5a" opacity="0.7"/>
+              <!-- Twine binding -->
+              <path d="M55 130 Q100 122 145 130" stroke="#c8943a" stroke-width="3" fill="none"/>
+              <path d="M55 137 Q100 129 145 137" stroke="#c8943a" stroke-width="3" fill="none"/>
+              <!-- Shadow base -->
+              <ellipse cx="100" cy="148" rx="55" ry="10" fill="#1a3010" opacity="0.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Herbs & Botanicals</span>
+          <h3 class="product-name">Fresh Herb Bundles</h3>
+          <p class="product-desc">Rosemary, lavender, mint, basil, and thyme — cut fresh and bundled by hand each morning.</p>
+          <div class="product-footer">
+            <span class="product-availability"><span class="avail-dot"></span> Available spring–fall</span>
+            <a href="#contact" class="product-link">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(160deg, #1a1004 0%, #3a2a0a 100%);">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%;">
+            <!-- Eggs in carton -->
+            <rect x="35" y="105" width="130" height="40" rx="6" fill="#d4b896"/>
+            <rect x="35" y="95" width="130" height="16" rx="4" fill="#c4a886"/>
+            <!-- Eggs -->
+            <ellipse cx="65" cy="98" rx="16" ry="20" fill="#fdf3d8"/>
+            <ellipse cx="100" cy="96" rx="16" ry="21" fill="#f5e8c0"/>
+            <ellipse cx="135" cy="98" rx="16" ry="20" fill="#fdf3d8"/>
+            <!-- Egg shading -->
+            <ellipse cx="70" cy="92" rx="6" ry="8" fill="white" opacity="0.3"/>
+            <ellipse cx="105" cy="90" rx="6" ry="8" fill="white" opacity="0.3"/>
+            <ellipse cx="140" cy="92" rx="6" ry="8" fill="white" opacity="0.3"/>
+            <!-- Nest -->
+            <ellipse cx="100" cy="148" rx="60" ry="18" fill="#8b6a2a" opacity="0.5"/>
+            <g stroke="#6b4a1a" stroke-width="2" fill="none" opacity="0.7">
+              <path d="M50 150 Q70 140 90 148"/>
+              <path d="M60 155 Q80 145 100 153"/>
+              <path d="M90 148 Q110 140 130 148"/>
+              <path d="M100 153 Q120 145 140 153"/>
+              <path d="M120 150 Q140 140 155 148"/>
+            </g>
+            <!-- Straw/hay accents -->
+            <line x1="40" y1="105" x2="55" y2="92" stroke="#c8943a" stroke-width="2" opacity="0.4"/>
+            <line x1="160" y1="105" x2="148" y2="93" stroke="#c8943a" stroke-width="2" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Pasture-Raised</span>
+          <h3 class="product-name">Farm Fresh Eggs</h3>
+          <p class="product-desc">Our hens roam freely on pasture. Rich yolks, strong shells, the way eggs are supposed to be.</p>
+          <div class="product-footer">
+            <span class="product-availability"><span class="avail-dot"></span> Daily fresh</span>
+            <a href="#contact" class="product-link">Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(160deg, #0a1804 0%, #1a3a08 100%);">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%;">
+            <!-- CSA Box -->
+            <rect x="30" y="90" width="140" height="70" rx="4" fill="#8b5a1a"/>
+            <rect x="30" y="90" width="140" height="16" rx="4" fill="#6b3a0f"/>
+            <line x1="100" y1="90" x2="100" y2="160" stroke="#6b3a0f" stroke-width="2"/>
+            <!-- Box contents -->
+            <circle cx="65" cy="80" r="14" fill="#cc3322"/>
+            <ellipse cx="100" cy="76" rx="12" ry="20" fill="#3aaa1a" opacity="0.9"/>
+            <circle cx="135" cy="82" r="12" fill="#e0b05a"/>
+            <ellipse cx="80" cy="72" rx="8" ry="14" fill="#aa4488" opacity="0.8"/>
+            <ellipse cx="120" cy="74" rx="7" ry="13" fill="#4a8a1a" opacity="0.8"/>
+            <!-- Bandana ribbon on box -->
+            <rect x="80" y="90" width="40" height="70" fill="#c8943a" opacity="0.3"/>
+            <rect x="88" y="90" width="24" height="70" fill="#c8943a" opacity="0.15"/>
+            <!-- Label -->
+            <rect x="42" y="110" width="116" height="35" rx="3" fill="#fdf3d8" opacity="0.9"/>
+            <text x="100" y="126" text-anchor="middle" fill="#1a3318" font-size="9" font-family="serif" font-weight="bold">BANDANA FARMS</text>
+            <text x="100" y="138" text-anchor="middle" fill="#6b4a1a" font-size="8" font-family="serif">Weekly CSA Box</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Subscription</span>
+          <h3 class="product-name">Weekly CSA Box</h3>
+          <p class="product-desc">Subscribe and receive a curated box of whatever's freshest that week — a surprise every time.</p>
+          <div class="product-footer">
+            <span class="product-availability"><span class="avail-dot"></span> Subscribe anytime</span>
+            <a href="#contact" class="product-link">Sign up →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(160deg, #1a0804 0%, #3a1a08 100%);">
+          <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:80%;">
+            <!-- Preserves jars -->
+            <g>
+              <!-- Jar 1 -->
+              <ellipse cx="65" cy="142" rx="26" ry="8" fill="#3a1a04" opacity="0.5"/>
+              <rect x="42" y="90" width="46" height="54" rx="8" fill="#cc4422" opacity="0.9"/>
+              <rect x="42" y="90" width="46" height="14" rx="8" fill="#aa3311" opacity="0.9"/>
+              <rect x="46" y="82" width="38" height="12" rx="4" fill="#5a3a1a"/>
+              <!-- Jar 2 -->
+              <ellipse cx="135" cy="145" rx="24" ry="7" fill="#3a1a04" opacity="0.5"/>
+              <rect x="113" y="93" width="44" height="54" rx="8" fill="#2266aa" opacity="0.85"/>
+              <rect x="113" y="93" width="44" height="14" rx="8" fill="#1a4488" opacity="0.85"/>
+              <rect x="117" y="85" width="36" height="12" rx="4" fill="#5a3a1a"/>
+              <!-- Labels -->
+              <rect x="48" y="106" width="34" height="30" rx="3" fill="#fdf3d8" opacity="0.9"/>
+              <text x="65" y="119" text-anchor="middle" fill="#3a1a04" font-size="7" font-family="serif" font-weight="bold">STRAW-</text>
+              <text x="65" y="128" text-anchor="middle" fill="#3a1a04" font-size="7" font-family="serif" font-weight="bold">BERRY</text>
+              <rect x="119" y="109" width="32" height="30" rx="3" fill="#fdf3d8" opacity="0.9"/>
+              <text x="135" y="122" text-anchor="middle" fill="#1a3a6a" font-size="7" font-family="serif" font-weight="bold">BLUE-</text>
+              <text x="135" y="131" text-anchor="middle" fill="#1a3a6a" font-size="7" font-family="serif" font-weight="bold">BERRY</text>
+              <!-- Shine -->
+              <ellipse cx="57" cy="98" rx="8" ry="14" fill="white" opacity="0.12"/>
+              <ellipse cx="127" cy="100" rx="8" ry="14" fill="white" opacity="0.12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Preserves</span>
+          <h3 class="product-name">Artisan Jams & Preserves</h3>
+          <p class="product-desc">Small-batch preserves made from our own fruit. No pectin, no shortcuts — just fruit and time.</p>
+          <div class="product-footer">
+            <span class="product-availability"><span class="avail-dot" style="background:#e0b05a;"></span> Limited batches</span>
+            <a href="#contact" class="product-link">Order →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SEASONAL -->
+<section class="seasonal" id="seasonal">
+  <div class="seasonal-inner">
+    <div class="seasonal-text">
+      <div class="section-label">Growing calendar</div>
+      <h2 class="section-title">What's in season</h2>
+      <p>We follow the rhythms of the earth. Right now we're bringing in tomatoes, squash, sweet corn, herbs, and our early fall harvest. Sign up to receive our seasonal newsletter and never miss a harvest.</p>
+      <div style="margin-top:24px;">
+        <a href="#contact" class="btn-primary">Get the seasonal newsletter</a>
+      </div>
+    </div>
+    <div class="seasonal-months">
+      <div class="month-chip inactive">Jan</div>
+      <div class="month-chip inactive">Feb</div>
+      <div class="month-chip inactive">Mar</div>
+      <div class="month-chip inactive">Apr</div>
+      <div class="month-chip inactive">May</div>
+      <div class="month-chip inactive">Jun</div>
+      <div class="month-chip inactive">Jul</div>
+      <div class="month-chip inactive">Aug</div>
+      <div class="month-chip inactive">Sep</div>
+      <div class="month-chip active">Oct</div>
+      <div class="month-chip inactive">Nov</div>
+      <div class="month-chip inactive">Dec</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title">Come visit<br>the <em>farm</em></h2>
+      <p class="contact-desc">
+        We love welcoming visitors. Stop by the farm stand, place an order, or just say hello. There's always something good growing.
+      </p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">&#128205;</div>
+          <div class="contact-item-text">
+            <strong>Find us</strong>
+            <span>123 Bandana Road, Farmtown, USA</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128336;</div>
+          <div class="contact-item-text">
+            <strong>Farm stand hours</strong>
+            <span>Tues–Sun, 7am to 2pm<br>Closed Mondays</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128241;</div>
+          <div class="contact-item-text">
+            <strong>Call or text</strong>
+            <span>(555) 867-5309</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#9993;</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>hello@badanafarms.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <div class="form-title">Send us a message</div>
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" id="fname" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="lname" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label>I'm interested in…</label>
+          <select id="interest">
+            <option value="">Select one</option>
+            <option>Weekly CSA Subscription</option>
+            <option>Bulk / Wholesale Order</option>
+            <option>Farm Visit or Tour</option>
+            <option>Honey & Preserves</option>
+            <option>Seasonal Newsletter</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" placeholder="Tell us what you're looking for…"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Message</button>
+      </div>
+      <div id="form-success">
+        <p style="font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-warm);margin-bottom:8px;">Thank you! &#127810;</p>
+        <p style="font-size:16px;color:rgba(250,246,236,0.7);font-weight:300;">We'll be in touch soon. See you at the farm stand!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">&#127810; Badana Farms</div>
+      <div class="footer-tagline">Grown with honest hands since day one.</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#seasonal">Seasonal</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Badana Farms Gh. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  function submitForm() {
+    const fname = document.getElementById('fname').value;
+    const email = document.getElementById('email').value;
+    if (!fname || !email) { alert('Please fill in your name and email.'); return; }
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Smooth nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(10, 20, 10, 0.97)'
+      : 'rgba(15, 32, 16, 0.92)';
+  });
+</script>
+</body>
+</html>
