@@ -794,6 +794,78 @@
   .hero-actions { animation: fadeUp 0.7s ease 0.5s both; }
   .hero-stats   { animation: fadeUp 0.7s ease 0.65s both; }
   .hero-right   { animation: fadeUp 0.9s ease 0.3s both; }
+  /* TAB SWITCHER */
+  .form-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    padding: 4px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+    border: 1px solid rgba(200, 148, 58, 0.1);
+  }
+  .form-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245, 217, 138, 0.4);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+    user-select: none;
+  }
+  .form-tab:hover {
+    color: var(--gold-light);
+    background: rgba(255,255,255,0.02);
+  }
+  .form-tab.active {
+    background: var(--gold-rich);
+    color: var(--green-deep);
+    box-shadow: 0 4px 12px rgba(200, 148, 58, 0.2);
+  }
+
+  .form-content {
+    display: none;
+    animation: fadeInSlide 0.5s ease both;
+  }
+  .form-content.active {
+    display: block;
+  }
+
+  @keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .form-links {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(250, 246, 236, 0.45);
+    font-weight: 300;
+  }
+  .form-links a {
+    color: var(--gold-warm);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color 0.2s;
+  }
+  .form-links a:hover {
+    color: var(--gold-light);
+    text-decoration: underline;
+  }
+
+  /* Success states for login/signup */
+  #login-success, #signup-success {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
 </style>
 </head>
 <body>
@@ -1391,43 +1463,106 @@
     </div>
 
     <div class="contact-form-wrap">
-      <div class="form-title">Send us a message</div>
-      <div id="contact-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label>First name</label>
-            <input type="text" id="fname" placeholder="Jane">
-          </div>
-          <div class="form-group">
-            <label>Last name</label>
-            <input type="text" id="lname" placeholder="Smith">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Email address</label>
-          <input type="email" id="email" placeholder="jane@example.com">
-        </div>
-        <div class="form-group">
-          <label>I'm interested in…</label>
-          <select id="interest">
-            <option value="">Select one</option>
-            <option>Weekly CSA Subscription</option>
-            <option>Bulk / Wholesale Order</option>
-            <option>Farm Visit or Tour</option>
-            <option>Honey & Preserves</option>
-            <option>Seasonal Newsletter</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea id="message" placeholder="Tell us what you're looking for…"></textarea>
-        </div>
-        <button class="form-submit" onclick="submitForm()">Send Message</button>
+      <div class="form-tabs">
+        <div class="form-tab active" onclick="switchForm('contact')">Message</div>
+        <div class="form-tab" onclick="switchForm('login')">Login</div>
+        <div class="form-tab" onclick="switchForm('signup')">Sign Up</div>
       </div>
-      <div id="form-success">
-        <p style="font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-warm);margin-bottom:8px;">Thank you! &#127810;</p>
-        <p style="font-size:16px;color:rgba(250,246,236,0.7);font-weight:300;">We'll be in touch soon. See you at the farm stand!</p>
+
+      <!-- CONTACT FORM -->
+      <div id="contact-container" class="form-content active">
+        <div class="form-title">Send us a message</div>
+        <div id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First name</label>
+              <input type="text" id="fname" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label>Last name</label>
+              <input type="text" id="lname" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="email" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>I'm interested in…</label>
+            <select id="interest">
+              <option value="">Select one</option>
+              <option>Weekly CSA Subscription</option>
+              <option>Bulk / Wholesale Order</option>
+              <option>Farm Visit or Tour</option>
+              <option>Honey & Preserves</option>
+              <option>Seasonal Newsletter</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" placeholder="Tell us what you're looking for…"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Send Message</button>
+        </div>
+        <div id="form-success">
+          <p style="font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-warm);margin-bottom:8px;">Thank you! &#127810;</p>
+          <p style="font-size:16px;color:rgba(250,246,236,0.7);font-weight:300;">We'll be in touch soon. See you at the farm stand!</p>
+        </div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-container" class="form-content">
+        <div class="form-title">Welcome back</div>
+        <div id="login-form">
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="login-email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-pass" placeholder="••••••••">
+          </div>
+          <button class="form-submit" onclick="handleLogin()">Login to Account</button>
+          <div class="form-links">
+            Don't have an account? <a href="javascript:void(0)" onclick="switchForm('signup')">Sign up here</a>
+          </div>
+        </div>
+        <div id="login-success">
+          <p style="font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-warm);margin-bottom:8px;">Welcome back! &#127810;</p>
+          <p style="font-size:16px;color:rgba(250,246,236,0.7);font-weight:300;">You are now logged in. Accessing your dashboard...</p>
+        </div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signup-container" class="form-content">
+        <div class="form-title">Join our community</div>
+        <div id="signup-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signup-name" placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" id="signup-email" placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signup-pass" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="signup-confirm" placeholder="••••••••">
+          </div>
+          <button class="form-submit" onclick="handleSignup()">Create Account</button>
+          <div class="form-links">
+            Already have an account? <a href="javascript:void(0)" onclick="switchForm('login')">Login here</a>
+          </div>
+        </div>
+        <div id="signup-success">
+          <p style="font-family:'Playfair Display',serif;font-size:22px;color:var(--gold-warm);margin-bottom:8px;">Account created! &#127810;</p>
+          <p style="font-size:16px;color:rgba(250,246,236,0.7);font-weight:300;">Welcome to the Bandana Farms family. Check your email to verify.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1451,12 +1586,55 @@
 </footer>
 
 <script>
+  function switchForm(type) {
+    // Reset tabs
+    document.querySelectorAll('.form-tab').forEach(tab => tab.classList.remove('active'));
+    // Reset containers
+    document.querySelectorAll('.form-content').forEach(content => content.classList.remove('active'));
+
+    // Activate selected
+    const containers = {
+      'contact': 'contact-container',
+      'login': 'login-container',
+      'signup': 'signup-container'
+    };
+    
+    document.getElementById(containers[type]).classList.add('active');
+    
+    // Find matching tab
+    const tabs = document.querySelectorAll('.form-tab');
+    if (type === 'contact') tabs[0].classList.add('active');
+    if (type === 'login') tabs[1].classList.add('active');
+    if (type === 'signup') tabs[2].classList.add('active');
+  }
+
   function submitForm() {
     const fname = document.getElementById('fname').value;
     const email = document.getElementById('email').value;
     if (!fname || !email) { alert('Please fill in your name and email.'); return; }
     document.getElementById('contact-form').style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
+  }
+
+  function handleLogin() {
+    const email = document.getElementById('login-email').value;
+    const pass = document.getElementById('login-pass').value;
+    if (!email || !pass) { alert('Please enter your email and password.'); return; }
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('login-success').style.display = 'block';
+  }
+
+  function handleSignup() {
+    const name = document.getElementById('signup-name').value;
+    const email = document.getElementById('signup-email').value;
+    const pass = document.getElementById('signup-pass').value;
+    const confirm = document.getElementById('signup-confirm').value;
+    
+    if (!name || !email || !pass) { alert('Please fill in all fields.'); return; }
+    if (pass !== confirm) { alert('Passwords do not match.'); return; }
+    
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('signup-success').style.display = 'block';
   }
 
   // Smooth nav background on scroll

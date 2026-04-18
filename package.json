@@ -1,0 +1,21 @@
+{
+  "name": "badana-farms-gh",
+  "version": "1.0.0",
+  "description": "",
+  "main": "login.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Blesskimbi/badana-farms-gh.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Blesskimbi/badana-farms-gh/issues"
+  },
+  "homepage": "https://github.com/Blesskimbi/badana-farms-gh#readme"
+}
